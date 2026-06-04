@@ -11,8 +11,10 @@ type QueryParamValue =
 type JsonBody = object | unknown[];
 type QueryParams = object;
 
-export interface ApiRequestOptions
-  extends Omit<RequestInit, "body" | "headers"> {
+export interface ApiRequestOptions extends Omit<
+  RequestInit,
+  "body" | "headers"
+> {
   body?: BodyInit | JsonBody | null;
   headers?: HeadersInit;
   query?: QueryParams;
@@ -42,10 +44,7 @@ export class ApiError extends Error {
   }
 }
 
-const buildUrl = (
-  path: string,
-  query?: QueryParams,
-): string => {
+const buildUrl = (path: string, query?: QueryParams): string => {
   const url = new URL(path, API_BASE_URL);
 
   if (!query) {
@@ -54,21 +53,21 @@ const buildUrl = (
 
   Object.entries(query as Record<string, QueryParamValue>).forEach(
     ([key, value]) => {
-    if (value === null || value === undefined) {
-      return;
-    }
+      if (value === null || value === undefined) {
+        return;
+      }
 
-    if (Array.isArray(value)) {
-      value.forEach((item) => {
-        if (item !== null && item !== undefined) {
-          url.searchParams.append(key, String(item));
-        }
-      });
+      if (Array.isArray(value)) {
+        value.forEach((item) => {
+          if (item !== null && item !== undefined) {
+            url.searchParams.append(key, String(item));
+          }
+        });
 
-      return;
-    }
+        return;
+      }
 
-    url.searchParams.set(key, String(value));
+      url.searchParams.set(key, String(value));
     },
   );
 
@@ -78,7 +77,9 @@ const buildUrl = (
 const isJsonSerializableBody = (
   body: ApiRequestOptions["body"],
 ): body is JsonBody => {
-  return typeof body === "object" && body !== null && !(body instanceof FormData);
+  return (
+    typeof body === "object" && body !== null && !(body instanceof FormData)
+  );
 };
 
 const createHeaders = (
