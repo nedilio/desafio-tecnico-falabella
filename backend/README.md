@@ -88,6 +88,7 @@ Archivo de ejemplo: [.env.example](/Users/nedilio/Dev/falabella/backend/.env.exa
 
 ```env
 PORT=3000
+CORS_ORIGIN=http://localhost:5173
 DB_HOST=localhost
 DB_PORT=5432
 DB_USERNAME=dev_user

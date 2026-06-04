@@ -50,6 +50,7 @@ El backend usa estas variables:
 
 ```env
 PORT=3000
+CORS_ORIGIN=http://localhost:5173
 DB_HOST=db
 DB_PORT=5432
 DB_USERNAME=dev_user
