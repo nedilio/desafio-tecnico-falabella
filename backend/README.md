@@ -130,6 +130,8 @@ Este README deja el detalle técnico del backend, pero el punto de entrada ofici
 
 ## Desarrollo local sin Docker
 
+Para ejecutar el backend fuera de Docker se debe usar `Node.js 22`.
+
 ### 1. Levantar la base
 
 Desde la raíz del repo:

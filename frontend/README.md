@@ -34,6 +34,8 @@ En Docker Compose ese valor se inyecta en build como `http://localhost:3000`.
 
 ## Desarrollo local
 
+Para ejecutar el frontend fuera de Docker se debe usar `Node.js 22`.
+
 Desde `frontend/`:
 
 ```bash
