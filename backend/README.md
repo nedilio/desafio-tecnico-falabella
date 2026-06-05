@@ -8,7 +8,7 @@ Backend de gestión de tareas construido con `NestJS`, `TypeScript`, `PostgreSQL
 - `TypeScript` con DTOs y validación
 - `PostgreSQL` como base de datos
 - `TypeORM` para persistencia y migraciones
-- `Docker Compose` para levantar backend + base de datos
+- `Docker Compose` para levantar frontend + backend + base de datos
 
 ## Funcionalidad
 
@@ -108,12 +108,15 @@ Esto levanta:
 
 - `db` con PostgreSQL
 - `backend` con NestJS
+- `frontend` con la app React estática
 
 El contenedor del backend:
 
 1. espera a que PostgreSQL esté disponible
 2. ejecuta `npm run migration:run`
 3. inicia la app en `http://localhost:3000`
+
+El frontend queda disponible en `http://localhost:5173`.
 
 ## Flujo oficial de evaluación
 

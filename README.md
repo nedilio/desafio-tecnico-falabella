@@ -5,7 +5,8 @@ Proyecto de gestión de tareas con backend en `NestJS` + `TypeScript` y base de 
 ## Estructura
 
 - `backend/`: API REST construida con NestJS
-- `docker-compose.yml`: levanta backend + base de datos
+- `frontend/`: aplicación React + Vite
+- `docker-compose.yml`: levanta frontend + backend + base de datos
 
 ## Stack
 
@@ -13,6 +14,8 @@ Proyecto de gestión de tareas con backend en `NestJS` + `TypeScript` y base de 
 - `TypeScript`
 - `PostgreSQL`
 - `TypeORM`
+- `React`
+- `Vite`
 - `Docker Compose`
 
 ## Cómo levantar el proyecto
@@ -27,12 +30,15 @@ Esto levanta:
 
 - `db`: PostgreSQL
 - `backend`: API NestJS
+- `frontend`: aplicación web estática
 
 Durante el arranque del backend:
 
 1. espera a que la base de datos esté disponible
 2. corre las migraciones TypeORM
 3. inicia la API en `http://localhost:3000`
+
+El frontend queda disponible en `http://localhost:5173` y consume la API publicada por el backend en `http://localhost:3000`.
 
 ## Flujo oficial de evaluación
 
@@ -42,7 +48,7 @@ El flujo esperado para revisar el challenge es:
 docker compose up --build
 ```
 
-Con ese comando se construye el backend, se levanta PostgreSQL y se aplican las migraciones automáticamente antes de iniciar la API.
+Con ese comando se construye el frontend y el backend, se levanta PostgreSQL y se aplican las migraciones automáticamente antes de iniciar la API.
 
 ## Variables de entorno del backend
 
@@ -76,6 +82,12 @@ Referencia: [backend/.env.example](/Users/nedilio/Dev/falabella/backend/.env.exa
 - `DELETE /tasks/:id`
 - `GET /tasks?isCompleted=true`
 - `GET /tasks?search=texto`
+
+## Frontend
+
+- UI en `http://localhost:5173`
+- API consumida desde `http://localhost:3000`
+- El build del contenedor usa `VITE_API_URL=http://localhost:3000`
 
 ## Desarrollo local del backend
 
@@ -117,3 +129,7 @@ En el flujo con Docker no hace falta ejecutarlas manualmente porque el contenedo
 La documentación técnica específica del backend está en:
 
 - [backend/README.md](/Users/nedilio/Dev/falabella/backend/README.md:1)
+
+La documentación del frontend está en:
+
+- [frontend/README.md](/Users/nedilio/Dev/falabella/frontend/README.md:1)

@@ -1,4 +1,21 @@
-# React + TypeScript + Vite
+# Task Manager Frontend
+
+Frontend de gestión de tareas construido con `React`, `TypeScript`, `Vite` y `Tailwind CSS`.
+
+## Levantar con Docker
+
+Desde la raíz del repositorio:
+
+```bash
+docker compose up --build
+```
+
+Esto deja disponible:
+
+- frontend en `http://localhost:5173`
+- backend en `http://localhost:3000`
+
+El contenedor del frontend genera un build estático y lo sirve desde un servidor web dentro del contenedor.
 
 ## API configuration
 
@@ -11,6 +28,17 @@ Example:
 
 ```bash
 VITE_API_URL=http://localhost:3000
+```
+
+En Docker Compose ese valor se inyecta en build como `http://localhost:3000`.
+
+## Desarrollo local
+
+Desde `frontend/`:
+
+```bash
+npm install
+npm run dev
 ```
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
