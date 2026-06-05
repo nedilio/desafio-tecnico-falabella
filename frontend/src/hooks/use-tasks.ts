@@ -198,7 +198,8 @@ const useTasks = () => {
 
   return {
     tasks,
-    loading: isFetching || isMutating,
+    loading: isFetching,
+    mutating: isMutating,
     error,
     search,
     isCompleted,

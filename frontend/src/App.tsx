@@ -1,11 +1,14 @@
 import "./App.css";
+import TaskCreateForm from "./components/task-create-form/TaskCreateForm";
 import TaskFilters from "./components/task-filters/TaskFilters";
+import TaskList from "./components/task-list/TaskList";
 import useTasks from "./hooks/use-tasks";
 
 function App() {
   const {
     tasks,
     loading,
+    mutating,
     error,
     search,
     isCompleted,
@@ -17,25 +20,12 @@ function App() {
     deleteTask,
   } = useTasks();
 
-  const handleCreateTask = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-
-    const form = e.currentTarget;
-    const formData = new FormData(form);
-    const title = String(formData.get("title") ?? "").trim();
-    const description = String(formData.get("description") ?? "").trim();
-
-    if (!title) {
-      alert("Title is required");
-      return;
-    }
-
+  const handleCreateTask = async (input: {
+    title: string;
+    description?: string;
+  }) => {
     try {
-      await createTask({
-        title,
-        description: description || undefined,
-      });
-      form.reset();
+      await createTask(input);
     } catch (caughtError) {
       console.error("Error creating task:", caughtError);
     }
@@ -70,55 +60,22 @@ function App() {
       <TaskFilters
         search={search}
         isCompleted={isCompleted}
-        loading={loading}
+        loading={loading || mutating}
         onSearchChange={setSearch}
         onStatusChange={setIsCompleted}
         onRefresh={() => void refetch()}
       />
 
-      <div>
-        <h2>Crear Tarea</h2>
-        <form onSubmit={handleCreateTask}>
-          <div>
-            <label htmlFor="title">Título:</label>
-            <input type="text" id="title" name="title" />
-          </div>
-          <div>
-            <label htmlFor="description">Descripción:</label>
-            <textarea id="description" name="description"></textarea>
-          </div>
-          <button type="submit" disabled={loading}>
-            Crear
-          </button>
-        </form>
-      </div>
+      <TaskCreateForm loading={loading || mutating} onSubmit={handleCreateTask} />
 
-      {loading ? <p>Loading tasks...</p> : null}
       {error ? <p>{error.message}</p> : null}
 
-      <div>Tareas: {tasks.length}</div>
-      {tasks.length > 0 ? (
-        <ul>
-          {tasks.map((task) => (
-            <li key={task.id}>
-              <label>
-                <input
-                  type="checkbox"
-                  checked={task.isCompleted}
-                  onChange={(e) => handleToggleTask(task.id, e.target.checked)}
-                />
-                {task.title}
-              </label>
-              {task.description ? <p>{task.description}</p> : null}
-              <button type="button" onClick={() => handleDeleteTask(task.id)}>
-                Delete
-              </button>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p>No tasks found.</p>
-      )}
+      <TaskList
+        tasks={tasks}
+        loading={loading || mutating}
+        onToggleTask={handleToggleTask}
+        onDeleteTask={handleDeleteTask}
+      />
     </div>
   );
 }
