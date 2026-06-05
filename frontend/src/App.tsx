@@ -1,4 +1,3 @@
-import "./App.css";
 import TaskCreateForm from "./components/task-create-form/TaskCreateForm";
 import TaskFilters from "./components/task-filters/TaskFilters";
 import TaskList from "./components/task-list/TaskList";
@@ -66,7 +65,10 @@ function App() {
         onRefresh={() => void refetch()}
       />
 
-      <TaskCreateForm loading={loading || mutating} onSubmit={handleCreateTask} />
+      <TaskCreateForm
+        loading={loading || mutating}
+        onSubmit={handleCreateTask}
+      />
 
       {error ? <p>{error.message}</p> : null}
 
