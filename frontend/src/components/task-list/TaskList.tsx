@@ -25,25 +25,25 @@ function TaskList({
 
   return (
     <section
-      className="rounded-[26px] border border-app-border/18 bg-gradient-to-b from-app-panel/98 to-app-panel-deep/98 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_18px_40px_rgba(6,10,22,0.3)]"
+      className="rounded-2xl border border-app-border/15 bg-app-panel p-5 shadow-lg"
       aria-label="Task list"
     >
-      <div className="mb-4 ml-auto inline-flex items-center gap-3 rounded-2xl border border-app-primary-soft/22 bg-app-primary-strong/20 px-3.5 py-2.5 text-sm font-semibold text-app-text-soft">
+      <div className="mb-4 ml-auto inline-flex items-center gap-3 rounded-xl bg-app-card px-3 py-2 text-sm font-medium text-app-text-soft">
         <span>{pendingTasks} pendientes</span>
-        <span className="h-[18px] w-px bg-white/26" />
+        <span className="h-4 w-px bg-white/25" />
         <span>{tasks.length} tareas</span>
       </div>
 
       {tasks.length > 0 ? (
-        <ul className="grid max-h-[470px] gap-3.5 overflow-auto pr-1">
+        <ul className="grid max-h-96 gap-3 overflow-auto pr-1">
           {tasks.map((task) => (
             <li
               key={task.id}
-              className="flex items-start justify-between gap-4 rounded-[22px] border border-app-border/22 bg-gradient-to-b from-app-card/94 to-app-card-deep/94 px-6 py-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]"
+              className="flex items-start justify-between gap-4 rounded-2xl border border-app-border/15 bg-app-card px-5 py-4"
             >
               <label className="flex min-w-0 flex-1 items-start gap-4">
                 <input
-                  className="relative mt-1 h-6 w-6 cursor-pointer appearance-none rounded-full border-2 border-app-border/54 bg-transparent transition checked:border-app-success checked:bg-gradient-to-b checked:from-app-success checked:to-emerald-500 checked:shadow-[0_10px_22px_rgba(95,196,116,0.22)] checked:before:absolute checked:before:top-[3px] checked:before:left-[7px] checked:before:h-[11px] checked:before:w-[6px] checked:before:rotate-45 checked:before:border-r-2 checked:before:border-b-2 checked:before:border-app-success-deep checked:before:content-[''] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="mt-1 h-5 w-5 cursor-pointer rounded border-app-border/50 accent-app-success disabled:cursor-not-allowed disabled:opacity-60"
                   type="checkbox"
                   checked={task.isCompleted}
                   onChange={(event) =>
@@ -53,7 +53,7 @@ function TaskList({
                 />
                 <span className="grid min-w-0 gap-1">
                   <span
-                    className={`text-[1.1rem] font-semibold tracking-[-0.02em] text-[#f6f7fd] ${
+                    className={`text-base font-semibold text-app-text ${
                       task.isCompleted
                         ? "text-app-text-muted/42 line-through"
                         : ""
@@ -63,7 +63,7 @@ function TaskList({
                   </span>
                   {task.description ? (
                     <span
-                      className={`text-[0.98rem] text-app-text-muted/76 ${
+                      className={`text-sm text-app-text-muted/76 ${
                         task.isCompleted
                           ? "text-app-text-muted/42 line-through"
                           : ""
@@ -79,7 +79,7 @@ function TaskList({
                 type="button"
                 onClick={() => onDeleteTask(task.id)}
                 disabled={loading}
-                className="inline-flex h-[52px] w-[52px] items-center justify-center rounded-[18px] border border-app-danger/18 bg-gradient-to-b from-app-danger to-app-danger-strong text-rose-50 shadow-[0_12px_24px_rgba(149,61,53,0.2)] transition hover:translate-y-[-1px] hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-app-danger text-rose-50 transition hover:bg-app-danger-strong disabled:cursor-not-allowed disabled:opacity-60"
                 aria-label={`Eliminar ${task.title}`}
               >
                 <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5">

@@ -29,12 +29,12 @@ function TaskFilters({
 
   return (
     <section
-      className="grid items-center gap-4 md:grid-cols-[minmax(0,1fr)_62px] xl:grid-cols-[minmax(0,1fr)_62px_auto]"
+      className="grid items-center gap-4 md:grid-cols-2 xl:grid-cols-3"
       aria-label="Task filters"
     >
       <div className="relative">
         <input
-          className="min-h-[62px] w-full rounded-[18px] border border-app-border/34 bg-white/24 px-5 pr-14 text-base text-white outline-none transition placeholder:text-app-text-soft/64 focus:border-app-primary-soft focus:shadow-[0_0_0_4px_rgba(102,117,255,0.16)]"
+          className="min-h-14 w-full rounded-xl border border-app-border/30 bg-app-panel px-4 pr-12 text-base text-app-text outline-none transition placeholder:text-app-text-muted/60 focus:border-app-primary focus:ring-2 focus:ring-app-primary/20"
           type="text"
           id="search"
           name="search"
@@ -43,7 +43,7 @@ function TaskFilters({
           placeholder="Buscar tareas..."
         />
         <span
-          className="pointer-events-none absolute top-1/2 right-[18px] -translate-y-1/2 text-app-text-soft/64"
+          className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-app-text-muted/60"
           aria-hidden="true"
         >
           <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5">
@@ -59,7 +59,7 @@ function TaskFilters({
       </div>
 
       <button
-        className="inline-flex h-[62px] w-[62px] items-center justify-center rounded-[18px] border border-app-border/24 bg-app-panel-deep/84 text-app-text-soft/78 transition hover:translate-y-[-1px] hover:border-app-border/46 hover:bg-app-card-deep/96 disabled:cursor-not-allowed disabled:opacity-60"
+        className="inline-flex h-14 w-14 items-center justify-center justify-self-start rounded-xl border border-app-border/20 bg-app-panel text-app-text-muted transition hover:bg-app-card disabled:cursor-not-allowed disabled:opacity-60"
         type="button"
         onClick={onRefresh}
         disabled={loading}
@@ -77,7 +77,7 @@ function TaskFilters({
       </button>
 
       <div
-        className="inline-flex w-full gap-2 rounded-[20px] border border-app-border/18 bg-gradient-to-b from-app-border/50 to-app-card/50 p-1.5 md:col-span-2 xl:col-span-1 xl:w-auto"
+        className="inline-flex w-full gap-2 rounded-xl bg-app-card p-1 md:col-span-2 xl:col-span-1 xl:w-auto"
         role="tablist"
         aria-label="Task status"
       >
@@ -90,10 +90,10 @@ function TaskFilters({
               type="button"
               role="tab"
               aria-selected={isActive}
-              className={`flex-1 rounded-[14px] px-4 py-3.5 text-base font-semibold transition disabled:cursor-not-allowed disabled:opacity-60 xl:flex-none ${
+              className={`flex-1 rounded-lg px-4 py-3 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-60 xl:flex-none ${
                 isActive
-                  ? "bg-gradient-to-b from-app-primary to-app-primary-strong text-white shadow-[0_10px_24px_rgba(70,84,210,0.28)]"
-                  : "bg-transparent text-app-text/88"
+                  ? "bg-app-primary text-white"
+                  : "bg-transparent text-app-text/80"
               }`}
               onClick={() => onStatusChange(option.value)}
               disabled={loading}

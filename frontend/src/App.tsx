@@ -56,35 +56,37 @@ function App() {
   const pendingTasks = tasks.filter((task) => !task.isCompleted).length;
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[radial-gradient(circle_at_top_left,color-mix(in_srgb,var(--color-app-primary-soft)_18%,transparent),transparent_28%),radial-gradient(circle_at_bottom_right,color-mix(in_srgb,var(--color-app-primary)_12%,transparent),transparent_24%),linear-gradient(180deg,var(--color-app-bg-top)_0%,var(--color-app-bg)_100%)] px-4 py-8 md:px-8">
-      <div className="pointer-events-none absolute -left-30 -top-20 h-[420px] w-[420px] rounded-full bg-app-primary-soft/30 blur-[80px]" />
-      <div className="pointer-events-none absolute -right-30 -bottom-35 h-[420px] w-[420px] rounded-full bg-app-primary/20 blur-[80px]" />
+    <main className="relative min-h-screen overflow-hidden bg-app-bg px-4 py-8 md:px-8">
+      <div className="pointer-events-none absolute -left-24 -top-16 h-96 w-96 rounded-full bg-app-primary/10 blur-3xl" />
+      <div className="pointer-events-none absolute -right-24 -bottom-24 h-96 w-96 rounded-full bg-app-primary/10 blur-3xl" />
 
-      <section className="relative z-10 mx-auto flex max-w-[1460px] flex-col gap-8 rounded-[42px] border border-app-border/12 bg-gradient-to-b from-app-shell/96 to-app-bg/96 px-5 py-6 shadow-[0_30px_80px_rgba(3,7,18,0.55),inset_0_1px_0_rgba(255,255,255,0.04)] md:px-8 md:py-8">
+      <section className="relative z-10 mx-auto flex max-w-7xl flex-col gap-8 rounded-3xl border border-app-border/10 bg-app-shell px-5 py-6 shadow-xl md:px-8 md:py-8">
         <header className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
           <div>
-            <p className="mb-1.5 text-sm uppercase tracking-[0.18em] text-app-kicker/72">
+            <p className="mb-1.5 text-sm uppercase tracking-wide text-app-kicker/72">
               Organiza tu dia
             </p>
-            <h1 className="m-0 text-[clamp(2.6rem,5vw,4.5rem)] leading-[0.95] font-bold tracking-[-0.05em] text-app-title [text-shadow:0_0_24px_rgba(119,135,255,0.18)]">
+            <h1 className="m-0 text-5xl leading-none font-bold tracking-tighter text-app-title md:text-6xl lg:text-7xl">
               TaskMind
             </h1>
           </div>
 
-          <div className="inline-flex w-fit items-center gap-3.5 rounded-2xl border border-app-primary-soft/32 bg-gradient-to-b from-app-primary-soft to-app-primary-strong px-5 py-3.5 text-base font-semibold text-app-text-soft shadow-[0_14px_30px_rgba(58,71,180,0.28)]">
+          <div className="inline-flex w-fit items-center gap-3 rounded-xl bg-app-primary px-4 py-3 text-sm font-semibold text-app-text-soft">
             <span>{pendingTasks} pendientes</span>
-            <span className="h-[18px] w-px bg-white/26" />
+            <span className="h-4 w-px bg-white/25" />
             <span>{totalTasks} totales</span>
           </div>
         </header>
 
-        <div className="grid items-start gap-8 md:grid-cols-[320px_minmax(0,1fr)] lg:grid-cols-[360px_minmax(0,1fr)]">
-          <TaskCreateForm
-            loading={loading || mutating}
-            onSubmit={handleCreateTask}
-          />
+        <div className="grid items-start gap-8 md:grid-cols-3">
+          <div className="md:col-span-1">
+            <TaskCreateForm
+              loading={loading || mutating}
+              onSubmit={handleCreateTask}
+            />
+          </div>
 
-          <section className="grid gap-5">
+          <section className="grid gap-5 md:col-span-2">
             <TaskFilters
               search={search}
               isCompleted={isCompleted}
