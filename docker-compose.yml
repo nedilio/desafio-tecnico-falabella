@@ -26,6 +26,7 @@ services:
         condition: service_healthy
     environment:
       PORT: 3000
+      CORS_ORIGIN: http://localhost:5173
       DB_HOST: db
       DB_PORT: 5432
       DB_USERNAME: dev_user
@@ -33,6 +34,18 @@ services:
       DB_NAME: task_db
     ports:
       - "3000:3000"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: http://localhost:3000
+    container_name: task_manager_frontend
+    depends_on:
+      - backend
+    ports:
+      - "5173:5173"
 
 volumes:
   postgres_data:
