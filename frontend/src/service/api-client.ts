@@ -1,3 +1,8 @@
+import {
+  APPLICATION_JSON,
+  HEADERS,
+  METHODS,
+} from "../constants/constants";
 import { API_BASE_URL } from "./api-config";
 
 type QueryParamValue =
@@ -88,12 +93,12 @@ const createHeaders = (
 ): Headers => {
   const requestHeaders = new Headers(headers);
 
-  if (!requestHeaders.has("Accept")) {
-    requestHeaders.set("Accept", "application/json");
+  if (!requestHeaders.has(HEADERS.ACCEPT)) {
+    requestHeaders.set(HEADERS.ACCEPT, APPLICATION_JSON);
   }
 
-  if (isJsonSerializableBody(body) && !requestHeaders.has("Content-Type")) {
-    requestHeaders.set("Content-Type", "application/json");
+  if (isJsonSerializableBody(body) && !requestHeaders.has(HEADERS.CONTENT_TYPE)) {
+    requestHeaders.set(HEADERS.CONTENT_TYPE, APPLICATION_JSON);
   }
 
   return requestHeaders;
@@ -122,7 +127,7 @@ const parseResponseBody = async (response: Response): Promise<unknown> => {
     return undefined;
   }
 
-  const contentType = response.headers.get("Content-Type");
+  const contentType = response.headers.get(HEADERS.CONTENT_TYPE);
   const contentLength = response.headers.get("Content-Length");
 
   if (contentLength === "0") {
@@ -135,7 +140,7 @@ const parseResponseBody = async (response: Response): Promise<unknown> => {
     return undefined;
   }
 
-  if (contentType?.includes("application/json")) {
+  if (contentType?.includes(APPLICATION_JSON)) {
     return JSON.parse(rawBody) as unknown;
   }
 
@@ -180,16 +185,16 @@ export const request = async <T>(
 };
 
 export const get = <T>(path: string, options: ApiRequestOptions = {}) =>
-  request<T>(path, { ...options, method: "GET" });
+  request<T>(path, { ...options, method: METHODS.GET });
 
 export const post = <T>(path: string, options: ApiRequestOptions = {}) =>
-  request<T>(path, { ...options, method: "POST" });
+  request<T>(path, { ...options, method: METHODS.POST });
 
 export const put = <T>(path: string, options: ApiRequestOptions = {}) =>
-  request<T>(path, { ...options, method: "PUT" });
+  request<T>(path, { ...options, method: METHODS.PUT });
 
 export const patch = <T>(path: string, options: ApiRequestOptions = {}) =>
-  request<T>(path, { ...options, method: "PATCH" });
+  request<T>(path, { ...options, method: METHODS.PATCH });
 
 export const remove = <T>(path: string, options: ApiRequestOptions = {}) =>
-  request<T>(path, { ...options, method: "DELETE" });
+  request<T>(path, { ...options, method: METHODS.DELETE });

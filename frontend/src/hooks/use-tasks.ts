@@ -1,4 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type Dispatch,
+  type SetStateAction,
+} from "react";
 import {
   createTask as createTaskRequest,
   deleteTask as deleteTaskRequest,
@@ -11,60 +18,19 @@ import type {
   Task,
   UpdateTaskInput,
 } from "../types/tasks";
+import {
+  matchesFilters,
+  normalizeFilters,
+  upsertTask,
+} from "../helpers/task-helpers";
+import { SEARCH_DEBOUNCE_MS } from "../constants/constants";
 
-const SEARCH_DEBOUNCE_MS = 300;
-
-const normalizeFilters = (
-  search: string,
-  isCompleted: boolean | undefined,
-): GetTasksFilters => ({
-  search: search.trim() || undefined,
-  isCompleted,
-});
-
-const matchesFilters = (task: Task, filters: GetTasksFilters): boolean => {
-  if (
-    filters.isCompleted !== undefined &&
-    task.isCompleted !== filters.isCompleted
-  ) {
-    return false;
-  }
-
-  if (!filters.search) {
-    return true;
-  }
-
-  const query = filters.search.toLowerCase();
-  const searchTarget = [task.title, task.description ?? ""]
-    .join(" ")
-    .toLowerCase();
-
-  return searchTarget.includes(query);
-};
-
-const upsertTask = (tasks: Task[], nextTask: Task): Task[] => {
-  const existingIndex = tasks.findIndex((task) => task.id === nextTask.id);
-
-  if (existingIndex === -1) {
-    return [nextTask, ...tasks];
-  }
-
-  const nextTasks = [...tasks];
-  nextTasks[existingIndex] = nextTask;
-  return nextTasks;
-};
-
-const useTasks = () => {
-  const [tasks, setTasks] = useState<Task[]>([]);
+const useTaskFilters = () => {
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [isCompleted, setIsCompleted] = useState<boolean | undefined>(
     undefined,
   );
-  const [isFetching, setIsFetching] = useState(false);
-  const [isMutating, setIsMutating] = useState(false);
-  const [error, setError] = useState<Error | null>(null);
-  const latestFetchIdRef = useRef(0);
 
   useEffect(() => {
     const timeoutId = window.setTimeout(() => {
@@ -79,10 +45,36 @@ const useTasks = () => {
     [debouncedSearch, isCompleted],
   );
 
+  return {
+    search,
+    isCompleted,
+    setSearch,
+    setIsCompleted,
+    activeFilters,
+  };
+};
+
+interface UseTaskQueryResult {
+  tasks: Task[];
+  loading: boolean;
+  error: Error | null;
+  setTasks: Dispatch<SetStateAction<Task[]>>;
+  refetch: () => Promise<void>;
+}
+
+const useTaskQuery = (
+  activeFilters: GetTasksFilters,
+  visibleFilters: GetTasksFilters,
+): UseTaskQueryResult => {
+  const [tasks, setTasks] = useState<Task[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<Error | null>(null);
+  const latestFetchIdRef = useRef(0);
+
   const fetchTasks = async (filters: GetTasksFilters) => {
     const fetchId = latestFetchIdRef.current + 1;
     latestFetchIdRef.current = fetchId;
-    setIsFetching(true);
+    setLoading(true);
     setError(null);
 
     try {
@@ -105,7 +97,7 @@ const useTasks = () => {
       );
     } finally {
       if (latestFetchIdRef.current === fetchId) {
-        setIsFetching(false);
+        setLoading(false);
       }
     }
   };
@@ -119,11 +111,40 @@ const useTasks = () => {
   }, [activeFilters]);
 
   const refetch = async () => {
-    await fetchTasks(normalizeFilters(search, isCompleted));
+    await fetchTasks(visibleFilters);
   };
 
+  return {
+    tasks,
+    loading,
+    error,
+    setTasks,
+    refetch,
+  };
+};
+
+interface UseTaskMutationsParams {
+  activeFilters: GetTasksFilters;
+  setTasks: Dispatch<SetStateAction<Task[]>>;
+}
+
+interface UseTaskMutationsResult {
+  mutating: boolean;
+  error: Error | null;
+  createTask: (input: CreateTaskInput) => Promise<Task>;
+  updateTask: (id: string, input: UpdateTaskInput) => Promise<Task>;
+  deleteTask: (id: string) => Promise<void>;
+}
+
+const useTaskMutations = ({
+  activeFilters,
+  setTasks,
+}: UseTaskMutationsParams): UseTaskMutationsResult => {
+  const [mutating, setMutating] = useState(false);
+  const [error, setError] = useState<Error | null>(null);
+
   const createTask = async (input: CreateTaskInput): Promise<Task> => {
-    setIsMutating(true);
+    setMutating(true);
     setError(null);
 
     try {
@@ -144,7 +165,7 @@ const useTasks = () => {
       setError(nextError);
       throw nextError;
     } finally {
-      setIsMutating(false);
+      setMutating(false);
     }
   };
 
@@ -152,7 +173,7 @@ const useTasks = () => {
     id: string,
     input: UpdateTaskInput,
   ): Promise<Task> => {
-    setIsMutating(true);
+    setMutating(true);
     setError(null);
 
     try {
@@ -173,12 +194,12 @@ const useTasks = () => {
       setError(nextError);
       throw nextError;
     } finally {
-      setIsMutating(false);
+      setMutating(false);
     }
   };
 
   const deleteTask = async (id: string): Promise<void> => {
-    setIsMutating(true);
+    setMutating(true);
     setError(null);
 
     try {
@@ -192,15 +213,49 @@ const useTasks = () => {
       setError(nextError);
       throw nextError;
     } finally {
-      setIsMutating(false);
+      setMutating(false);
     }
   };
 
   return {
-    tasks,
-    loading: isFetching,
-    mutating: isMutating,
+    mutating,
     error,
+    createTask,
+    updateTask,
+    deleteTask,
+  };
+};
+
+const useTasks = () => {
+  const { search, isCompleted, setSearch, setIsCompleted, activeFilters } =
+    useTaskFilters();
+  const visibleFilters = useMemo(
+    () => normalizeFilters(search, isCompleted),
+    [search, isCompleted],
+  );
+  const {
+    tasks,
+    loading,
+    error: queryError,
+    setTasks,
+    refetch,
+  } = useTaskQuery(activeFilters, visibleFilters);
+  const {
+    mutating,
+    error: mutationError,
+    createTask,
+    updateTask,
+    deleteTask,
+  } = useTaskMutations({
+    activeFilters,
+    setTasks,
+  });
+
+  return {
+    tasks,
+    loading,
+    mutating,
+    error: mutationError ?? queryError,
     search,
     isCompleted,
     setSearch,

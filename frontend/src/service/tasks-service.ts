@@ -5,8 +5,7 @@ import type {
   Task,
   UpdateTaskInput,
 } from "../types/tasks";
-
-const TASKS_PATH = "/tasks";
+import { TASKS_PATH } from "../constants/constants";
 
 export const getTasks = (filters?: GetTasksFilters): Promise<Task[]> =>
   get<Task[]>(TASKS_PATH, { query: filters });
