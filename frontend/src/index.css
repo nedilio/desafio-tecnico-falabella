@@ -1,1 +1,36 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+  --color-app-bg: #0b1020;
+  --color-app-bg-top: #0e1324;
+  --color-app-shell: #181f36;
+  --color-app-panel: #252d47;
+  --color-app-panel-deep: #181f34;
+  --color-app-card: #2a324d;
+  --color-app-card-deep: #222a42;
+  --color-app-border: #8e9ed4;
+  --color-app-kicker: #97a5d6;
+  --color-app-title: #b9c8ff;
+  --color-app-text: #f6f7fd;
+  --color-app-text-muted: #d6dbee;
+  --color-app-text-soft: #eef2ff;
+  --color-app-primary: #6370ff;
+  --color-app-primary-strong: #5561de;
+  --color-app-primary-soft: #6673ff;
+  --color-app-success: #72d48a;
+  --color-app-success-deep: #173120;
+  --color-app-danger: #bf6558;
+  --color-app-danger-strong: #9e463f;
+}
+
+@layer base {
+  body {
+    @apply bg-app-bg font-sans text-app-text;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+}
