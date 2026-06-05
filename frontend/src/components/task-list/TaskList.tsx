@@ -19,7 +19,9 @@ function TaskList({
 
   return (
     <section className="grid gap-4" aria-label="Task list">
-      <div className="text-sm font-medium text-slate-600">Tareas: {tasks.length}</div>
+      <div className="text-sm font-medium text-slate-600">
+        Tareas: {tasks.length}
+      </div>
 
       {tasks.length > 0 ? (
         <ul className="grid gap-3">
@@ -33,7 +35,9 @@ function TaskList({
                   className="mt-1 h-4 w-4 rounded border-slate-300"
                   type="checkbox"
                   checked={task.isCompleted}
-                  onChange={(event) => onToggleTask(task.id, event.target.checked)}
+                  onChange={(event) =>
+                    onToggleTask(task.id, event.target.checked)
+                  }
                   disabled={loading}
                 />
                 <span className="grid gap-1">
@@ -45,7 +49,9 @@ function TaskList({
                     {task.title}
                   </span>
                   {task.description ? (
-                    <span className="text-sm text-slate-600">
+                    <span
+                      className={`text-sm text-slate-600 ${task.isCompleted ? "line-through text-slate-400" : ""}`}
+                    >
                       {task.description}
                     </span>
                   ) : null}

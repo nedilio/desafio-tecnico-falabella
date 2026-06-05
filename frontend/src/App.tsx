@@ -53,31 +53,36 @@ function App() {
   };
 
   return (
-    <div>
+    <div className="container mx-auto p-4">
       <h1 className="text-3xl font-bold underline">Task Manager!</h1>
 
-      <TaskFilters
-        search={search}
-        isCompleted={isCompleted}
-        loading={loading || mutating}
-        onSearchChange={setSearch}
-        onStatusChange={setIsCompleted}
-        onRefresh={() => void refetch()}
-      />
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+        <div className="col-span-1">
+          <TaskCreateForm
+            loading={loading || mutating}
+            onSubmit={handleCreateTask}
+          />
+        </div>
+        <div className="col-span-2">
+          <TaskFilters
+            search={search}
+            isCompleted={isCompleted}
+            loading={loading || mutating}
+            onSearchChange={setSearch}
+            onStatusChange={setIsCompleted}
+            onRefresh={() => void refetch()}
+          />
 
-      <TaskCreateForm
-        loading={loading || mutating}
-        onSubmit={handleCreateTask}
-      />
+          <TaskList
+            tasks={tasks}
+            loading={loading || mutating}
+            onToggleTask={handleToggleTask}
+            onDeleteTask={handleDeleteTask}
+          />
+        </div>
+      </div>
 
       {error ? <p>{error.message}</p> : null}
-
-      <TaskList
-        tasks={tasks}
-        loading={loading || mutating}
-        onToggleTask={handleToggleTask}
-        onDeleteTask={handleDeleteTask}
-      />
     </div>
   );
 }

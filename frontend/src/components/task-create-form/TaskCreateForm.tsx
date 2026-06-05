@@ -6,10 +6,7 @@ export interface TaskCreateFormProps {
   onSubmit(input: CreateTaskInput): Promise<void> | void;
 }
 
-function TaskCreateForm({
-  loading = false,
-  onSubmit,
-}: TaskCreateFormProps) {
+function TaskCreateForm({ loading = false, onSubmit }: TaskCreateFormProps) {
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
@@ -36,9 +33,9 @@ function TaskCreateForm({
       className="mb-6 grid gap-3 rounded-xl border border-slate-200 bg-white/70 p-4"
       aria-label="Create task"
     >
-      <h2 className="text-lg font-semibold text-slate-900">Crear Tarea</h2>
-      <form className="grid gap-3" onSubmit={handleSubmit}>
-        <div className="grid gap-1.5">
+      <h2 className="text-lg font-semibold text-slate-900">Nueva Tarea</h2>
+      <form className="flex flex-col gap-3" onSubmit={handleSubmit}>
+        <div className="flex flex-col gap-1.5">
           <label className="text-sm font-medium text-slate-700" htmlFor="title">
             Título:
           </label>
@@ -47,9 +44,11 @@ function TaskCreateForm({
             type="text"
             id="title"
             name="title"
+            required
+            placeholder="Que hay que hacer?"
           />
         </div>
-        <div className="grid gap-1.5">
+        <div className="flex flex-col gap-1.5">
           <label
             className="text-sm font-medium text-slate-700"
             htmlFor="description"
@@ -60,6 +59,7 @@ function TaskCreateForm({
             className="min-h-24 resize-y rounded-lg border border-slate-200 px-3 py-2.5 outline-none transition focus:border-slate-400"
             id="description"
             name="description"
+            placeholder="Detalles adicionales (opcional)"
           ></textarea>
         </div>
         <button
@@ -67,7 +67,7 @@ function TaskCreateForm({
           type="submit"
           disabled={loading}
         >
-          Crear
+          Añadir Tarea +
         </button>
       </form>
     </section>
